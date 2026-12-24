@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8">
+<title>Dad’s tides</title>
+<meta name="claude:search" content="Tide times for 40 places around the whole island of Ireland for every day of 2027, with sunrise and sunset, plus Drumshanbo with its lakes. Pick a place on a map of Ireland, save it as a preferred spot, step through the days, slide a boat along the tide curve to see the height at any time, or read a whole month as a table. Sea and sunrise colours. Also a tide table, tide clock or tidal calendar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="High and low tides around Ireland for every day of 2027, with sunrise and your own preferred spot.">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Tides"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b5a62">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07282c);--ink:light-dark(#0a3237,#e9f5f3);--soft:light-dark(#466a6d,#a5c8c6);--sea:light-dark(#0b5a62,#0d4a50);--line:light-dark(#cfe0de,#22494d);--red:light-dark(#c9302c,#ff8a75);--link:light-dark(#0b5a62,#8fdcd4);--sand:light-dark(#f6e3b8,#4a4128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.in{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}h1,h2,h3,p,ul{margin:0}h2{font-size:1.75rem;line-height:1.1;font-weight:700}.soft{color:var(--soft)}
+button,select,input{font:inherit;color:inherit}button,select,input[type=date]{min-height:48px;border-radius:10px;border:2px solid var(--link);background:var(--bg);color:var(--link);font-weight:600;padding:0 16px}button{cursor:pointer}button.go{background:var(--sea);border-color:var(--sea);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}a{color:var(--link)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sea);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 20px}header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px}header p{color:#cfeae7}h1{font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.02;font-weight:700}h1 svg{height:.82em;width:.82em;vertical-align:-.06em}
+header button{background:transparent;color:#fff;border-color:#fff}header button[aria-pressed=true]{background:#fff;color:#0b5a62}header .b{display:flex;gap:10px;flex-wrap:wrap}
+#nav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;padding-top:20px;align-items:center;text-align:center}#nav button{padding:0;font-size:1.6rem;line-height:1}#next{font-size:1.15rem;font-weight:600;margin-top:4px}
+#list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 24px;margin:16px 0}#list li{border-top:2px solid var(--line);padding:9px 0 7px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}#list b{font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums;grid-column:1/-1}#list .hi{color:var(--red);font-weight:700}#list .lo{font-weight:700}#list .past{opacity:.55}
+@media(max-width:520px){#list{grid-template-columns:1fr 1fr}}
+#chart{display:block;width:100%;height:270px}#slide{width:100%;display:block;margin:8px 0 0;accent-color:var(--red);height:36px}
+.sun{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;padding:16px 0 26px}.sun b{display:block;font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.quick{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:30px}
+</style>
+<header><div class="in"><div><p id="kicker">Dad’s tides</p><h1 id="name">Loading</h1><p id="county"></p></div><div class="b"><button id="star" aria-pressed="false">Make this my spot</button><button id="change">Change place</button></div></div></header>
+<main>
+<section class="in" id="day">
+<div id="nav"><button id="prev" aria-label="Day before">‹</button><div><h2 id="date"></h2><p id="next" role="status"></p></div><button id="fwd" aria-label="Day after">›</button></div>
+<ul id="list" aria-label="High and low tides"></ul></section>
+<svg id="chart" role="img" aria-label="Height of the tide through the day, with sunrise and sunset"></svg>
+<div class="in"><div id="tide"><label for="slide" id="at" style="display:block;font-weight:600;padding-top:12px"></label><input id="slide" type="range" min="0" max="287" value="144"></div>
+<div class="sun"><div><span class="soft">Sunrise</span><b id="rise"></b></div><div><span class="soft">Sunset</span><b id="set"></b></div><div><span class="soft">Daylight</span><b id="light"></b></div><div id="sst" hidden><span class="soft">Sea temperature, about</span><b id="temp"></b></div></div>
+<div class="quick"><button id="today">Today</button><input type="date" id="pick" aria-label="Go to a date" min="2026-12-24" max="2027-12-31"></div></div>
+<style>
+#where{background:var(--sand);padding:34px 0 38px}#where .in{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}#map{width:100%;max-height:560px;display:block}#map .s{cursor:pointer}#where select{width:100%;margin:6px 0 14px}#where p+p{margin-top:10px}
+</style>
+<section id="where"><div class="in"><svg id="map" viewBox="0 0 325 415" role="group" aria-label="Map of Ireland. Tap a dot to see its tides."></svg>
+<div><h2>Pick a place</h2><p style="margin:8px 0 18px">Tap a dot or a gold star on the map, or choose from the list. Then press “Make this my spot” and the app will always open there.</p><label for="sel" style="font-weight:600">Place</label><select id="sel"></select><button id="star2" class="go"></button></div></div></section>
+<style>
+#year{padding-block:34px}#mo{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px}#mo button{flex:none;min-height:44px;padding:0 14px}#mo [aria-current=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:600;color:var(--soft);padding:8px 6px 8px 0;position:sticky;top:0;background:var(--bg)}td{border-top:1px solid var(--line);padding:0 8px 0 0;vertical-align:top}td:not(:first-child){padding-block:9px}td button{border:0;background:none;padding:9px 0;min-height:44px;text-align:start;line-height:1.3}td small{color:var(--soft);font-size:.86em}td span{display:block;white-space:nowrap}tr.on td{background:var(--sand)}tr.big td:nth-child(2){font-weight:700}
+@media(max-width:480px){table{font-size:16px}td small{display:block;line-height:1.1;padding-bottom:4px}}
+footer{padding-block:24px calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:16px}footer p+p{margin-top:8px}
+</style>
+<section class="in" id="year"><h2 id="yt"></h2><p class="soft" id="yn" style="margin-top:6px"></p><div id="mo"></div><table><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></section>
+</main>
+<footer class="in soft"><p>Times are Irish clock time, with summer time included. Heights are above the lowest expected tide (LAT). Heights between tides are estimates.</p><p id="src"></p><p><b>These are predictions.</b> Wind and air pressure can make the sea higher, lower, earlier or later. Don’t use this for navigation.</p><p>Tides: <a href="https://www.marine.ie/">Marine Institute</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Portrush and Bangor: <a href="https://www.seanoe.org/data/00980/109129/">TICON-4</a> (Portrush CC BY 4.0, Bangor CC BY-NC 4.0). Coastline: Natural Earth. Lakes: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.<span id="om" hidden> Sea temperature: <a href="https://open-meteo.com/">Open-Meteo</a>, a computer model of the open water nearby.</span></p></footer>
+<script src="app.js"></script></body></html>

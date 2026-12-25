@@ -1,6 +1,6 @@
 # Dad's tides
 
-High and low tides for every day of 2027 at 40 places around Ireland, with sunrise and sunset, a tide curve for each day and a preferred spot that the app remembers. The Forty Foot and Drumshanbo have gold stars.
+High and low tides for every day of 2027 at 40 places around Ireland, with sunrise and sunset, a tide curve for each day a preferred spot that the app remembers, and a swim log with notes and photos. Swims stay on the phone: nothing is uploaded. The Forty Foot and Drumshanbo have gold stars.
 
 Website: https://aoc238.github.io/tides/
 

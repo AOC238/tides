@@ -1,5 +1,5 @@
 {
-const VERSION=2;
+const VERSION=3;
 if(!window.claude&&'serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 /* change VERSION here and in version.json together, and V in sw.js */
 async function newer(){if(window.claude||document.hidden||document.getElementById('log')?.open)return;try{const v=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(v>VERSION&&sessionStorage.getItem('got')!==String(v)){sessionStorage.setItem('got',v);location.reload()}}catch{}}
